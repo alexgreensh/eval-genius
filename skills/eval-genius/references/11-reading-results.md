@@ -79,6 +79,33 @@ Three sentences, each tagged **measured** (from a run with a manifest), **estima
 Everything the report template asks for (`templates/eval-report.md`) is an expansion
 of those three. A write-up with no third sentence reads as one where nobody looked.
 
+## When the rubric is the suspect
+
+Quality flat and cost up looks like a regression. Sometimes the extra spend is real
+work the rubric has no line for. Before reverting a change on that pattern, read the
+trajectories behind the cost jump and sort each extra behavior into one of three
+bins:
+
+- **Necessary or expected by the user.** The rubric is incomplete. Add a check.
+- **Helpful but outside the task.** Remove the instruction that caused it, or accept
+  the cost as a stated trade.
+- **Done because the agent can.** Remove the instruction. Do not add a check.
+
+Rules that keep this from becoming a post-hoc bar:
+
+- **A human decides the bin.** A person who knows the domain and the user, not the
+  agent being evaluated and not a loop that edits the rubric from its own
+  trajectories. A rubric that follows the agent measures nothing.
+- **Version the rubric.** A rubric change is a fixture change: record it, re-baseline
+  every arm under the new rubric (`07-gates-and-ci.md`), and never compare a score
+  from the old rubric with a score from the new one.
+- **Write the bin down before the re-run.** Say which behaviors move into the rubric
+  and which instructions come out, then run once. Do not pick bins by which one makes
+  the new number look better.
+- **Report the old reading too.** The old-rubric result stays in the report as
+  measured. The claim that the change delivered unscored value is **estimated** until
+  the new rubric has run.
+
 ## Reading transcripts on a schedule
 
 Reproducing one flipped item by hand (section 4) settles a specific diff. Reading
